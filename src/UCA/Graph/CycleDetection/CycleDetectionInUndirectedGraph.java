@@ -1,4 +1,4 @@
-package UCA.Graph;
+package UCA.Graph.CycleDetection;
 
 import java.util.ArrayList;
 import java.util.List;
