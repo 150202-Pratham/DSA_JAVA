@@ -44,6 +44,63 @@ public class Avl {
 
     }
 
+    public static TreeNode rrRotation(TreeNode root){
+
+        TreeNode pr = root.rightChild ;
+        TreeNode prl = pr.leftChild ;
+
+        root.rightChild = prl ;
+        pr.leftChild = root ;
+
+        root.height = heightOfAvlTree(root);
+        pr.height = heightOfAvlTree(pr) ;
+        return pr ;
+
+    }
+
+    public static TreeNode rlRotation(TreeNode root){
+        TreeNode pr = root.rightChild ;
+        TreeNode prl = pr.leftChild ;
+
+        pr.leftChild = prl.rightChild ;
+        root.rightChild = prl.leftChild ;
+
+        prl.leftChild = root ;
+        prl.rightChild = pr ;
+
+        root.height = heightOfAvlTree(root);
+        prl.height = heightOfAvlTree(prl) ;
+        pr.height = heightOfAvlTree(pr) ;
+
+        return prl ;
+
+
+    }
+
+    public static TreeNode lrRotation(TreeNode root){
+
+        TreeNode pl = root.leftChild ;
+        TreeNode plr = pl.rightChild ;
+
+//       Side Nodes Balanced
+        pl.rightChild = plr.leftChild ;
+        root.leftChild = plr.rightChild ;
+
+//        Main Nodes update
+
+        plr.leftChild = pl;
+        plr.rightChild = root ;
+
+        root.height = heightOfAvlTree(root) ;
+        plr.height = heightOfAvlTree(plr );
+        pl.height = heightOfAvlTree(pl) ;
+
+        return plr ;
+
+
+
+    }
+
     public static TreeNode insertInAVLTree(TreeNode root , int key){
 
         if(root == null){
@@ -61,9 +118,9 @@ public class Avl {
         root.height = 1+Math.max(getHeight(root.leftChild) , getHeight(root.rightChild)) ;
 
         if(balanceFactor(root)==2 && balanceFactor(root.leftChild)==1) return llRotation(root) ;
-//        else if(balanceFactor(root)==2 && balanceFactor(root.leftChild)==-1 ) return lrRotation(root) ;
-//        else if(balanceFactor(root)==-2 && balanceFactor(root.leftChild)==-1) return rrRotation(root) ;
-//        else if(balanceFactor(root)==-2 && balanceFactor(root.leftChild)==1) return rlRotation(root) ;
+        else if(balanceFactor(root)==2 && balanceFactor(root.leftChild)==-1 ) return lrRotation(root) ;
+        else if(balanceFactor(root)==-2 && balanceFactor(root.rightChild)==-1) return rrRotation(root) ;
+        else if(balanceFactor(root)==-2 && balanceFactor(root.rightChild)==1) return rlRotation(root) ;
 
         return root ;
 
